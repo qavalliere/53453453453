@@ -1,0 +1,22 @@
+doctype html
+html(lang="uk")
+  head
+    meta(charset="UTF-8")
+    block title
+      title Список справ
+  body
+    h1 Список справ
+    block content
+views/tasks.pug
+extends layout
+block title
+  title Мої задачі
+block content
+  ul
+    each task in tasks
+      li
+        if task.completed
+          s= task.title
+          |  (Виконано)
+        else
+          span= task.title
